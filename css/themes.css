@@ -1,0 +1,174 @@
+/* ============================================
+   ThermoVision — Theme System
+   Temperature-reactive visual themes
+   ============================================ */
+
+/* 
+   Themes are applied via JavaScript (themeEngine.js)
+   by adding a class to <body>:
+   
+   .theme-freezing  → below 0°C
+   .theme-cold      → 0°C to 15°C
+   .theme-comfort   → 15°C to 30°C
+   .theme-warm      → 30°C to 45°C
+   .theme-hot       → 45°C to 60°C
+   .theme-extreme   → above 60°C
+*/
+
+/* === Freezing (< 0°C) === */
+
+.theme-freezing {
+    --accent: #38bdf8;
+    --accent-glow: rgba(56, 189, 248, 0.3);
+    --accent-soft: rgba(56, 189, 248, 0.1);
+}
+
+.theme-freezing .orb-1 {
+    background: #0ea5e9;
+}
+
+.theme-freezing .orb-2 {
+    background: #2563eb;
+}
+
+.theme-freezing .thermo-fill {
+    background: linear-gradient(to top, #0ea5e9, #38bdf8, #7dd3fc);
+}
+
+.theme-freezing .thermo-glow {
+    background: #38bdf8;
+}
+
+/* === Cold (0°C – 15°C) === */
+
+.theme-cold {
+    --accent: #06b6d4;
+    --accent-glow: rgba(6, 182, 212, 0.3);
+    --accent-soft: rgba(6, 182, 212, 0.1);
+}
+
+.theme-cold .orb-1 {
+    background: #0891b2;
+}
+
+.theme-cold .orb-2 {
+    background: #0e7490;
+}
+
+.theme-cold .thermo-fill {
+    background: linear-gradient(to top, #06b6d4, #22d3ee, #67e8f9);
+}
+
+.theme-cold .thermo-glow {
+    background: #06b6d4;
+}
+
+/* === Comfort (15°C – 30°C) === */
+
+.theme-comfort {
+    --accent: #22c55e;
+    --accent-glow: rgba(34, 197, 94, 0.3);
+    --accent-soft: rgba(34, 197, 94, 0.1);
+}
+
+.theme-comfort .orb-1 {
+    background: #16a34a;
+}
+
+.theme-comfort .orb-2 {
+    background: #059669;
+}
+
+.theme-comfort .thermo-fill {
+    background: linear-gradient(to top, #22c55e, #4ade80, #86efac);
+}
+
+.theme-comfort .thermo-glow {
+    background: #22c55e;
+}
+
+/* === Warm (30°C – 45°C) === */
+
+.theme-warm {
+    --accent: #f59e0b;
+    --accent-glow: rgba(245, 158, 11, 0.3);
+    --accent-soft: rgba(245, 158, 11, 0.1);
+}
+
+.theme-warm .orb-1 {
+    background: #d97706;
+}
+
+.theme-warm .orb-2 {
+    background: #b45309;
+}
+
+.theme-warm .thermo-fill {
+    background: linear-gradient(to top, #f59e0b, #fbbf24, #fde68a);
+}
+
+.theme-warm .thermo-glow {
+    background: #f59e0b;
+}
+
+/* === Hot (45°C – 60°C) === */
+
+.theme-hot {
+    --accent: #f97316;
+    --accent-glow: rgba(249, 115, 22, 0.3);
+    --accent-soft: rgba(249, 115, 22, 0.1);
+}
+
+.theme-hot .orb-1 {
+    background: #ea580c;
+}
+
+.theme-hot .orb-2 {
+    background: #c2410c;
+}
+
+.theme-hot .thermo-fill {
+    background: linear-gradient(to top, #f97316, #fb923c, #fdba74);
+}
+
+.theme-hot .thermo-glow {
+    background: #f97316;
+}
+
+/* === Extreme (> 60°C) === */
+
+.theme-extreme {
+    --accent: #ef4444;
+    --accent-glow: rgba(239, 68, 68, 0.3);
+    --accent-soft: rgba(239, 68, 68, 0.1);
+}
+
+.theme-extreme .orb-1 {
+    background: #dc2626;
+}
+
+.theme-extreme .orb-2 {
+    background: #991b1b;
+}
+
+.theme-extreme .thermo-fill {
+    background: linear-gradient(to top, #ef4444, #f87171, #fca5a5);
+}
+
+.theme-extreme .thermo-glow {
+    background: #ef4444;
+}
+
+/* === Theme Transitions === */
+
+body[class*="theme-"] .orb-1,
+body[class*="theme-"] .orb-2,
+body[class*="theme-"] .orb-3 {
+    transition: background var(--transition-theme);
+}
+
+body[class*="theme-"] .thermo-fill,
+body[class*="theme-"] .thermo-glow {
+    transition: background 0.8s var(--ease-out),
+                height 1s var(--ease-out);
+}

@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ThermoVision — A premium Temperature Intelligence Platform. Convert, visualize, and understand temperatures between Celsius, Fahrenheit, and Kelvin with real-time analytics.">
+    <meta name="theme-color" content="#030712">
+
+    <title>ThermoVision — Temperature Intelligence Platform</title>
+
+    <!-- PWA -->
+    <link rel="manifest" href="manifest.json">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/themes.css">
+</head>
+
+<body>
+
+    <!-- Ambient Background -->
+    <div class="ambient-bg">
+        <div class="ambient-orb orb-1"></div>
+        <div class="ambient-orb orb-2"></div>
+        <div class="ambient-orb orb-3"></div>
+    </div>
+
+    <!-- Particle Canvas -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- Header -->
+    <header class="hero" id="hero">
+
+        <div class="hero-badge">
+            <span class="badge-dot"></span>
+            Temperature Intelligence Platform
+        </div>
+
+        <h1 class="hero-title">
+            <span class="title-thermo">Thermo</span><span class="title-vision">Vision</span>
+        </h1>
+
+        <p class="hero-subtitle">
+            Convert &bull; Visualize &bull; Understand
+        </p>
+
+        <div class="hero-stats" id="heroStats">
+            <div class="stat-pill">
+                <span class="stat-icon">🌡️</span>
+                <span id="statConversions">0</span> conversions
+            </div>
+            <div class="stat-pill">
+                <span class="stat-icon">⚡</span>
+                Real-time
+            </div>
+            <div class="stat-pill">
+                <span class="stat-icon">🎤</span>
+                Voice Ready
+            </div>
+        </div>
+
+    </header>
+
+    <!-- Main Dashboard -->
+    <main class="dashboard" id="dashboard">
+
+        <!-- Row 1: Converter + Thermometer -->
+
+        <!-- Converter Card -->
+        <section class="card converter-card" id="converterCard">
+
+            <div class="card-header">
+                <div class="card-icon">🔄</div>
+                <h2>Temperature Converter</h2>
+            </div>
+
+            <div class="converter-body">
+
+                <div class="input-group">
+                    <label for="temperature" class="input-label">Temperature Value</label>
+                    <div class="input-wrapper">
+                        <input
+                            type="number"
+                            id="temperature"
+                            placeholder="Enter temperature..."
+                            autocomplete="off"
+                            step="any"
+                        >
+                        <span class="input-unit" id="inputUnitDisplay">°C</span>
+                    </div>
+                </div>
+
+                <div class="unit-selector">
+
+                    <div class="unit-group">
+                        <label for="fromUnit" class="input-label">From</label>
+                        <select id="fromUnit">
+                            <option value="C">°C — Celsius</option>
+                            <option value="F">°F — Fahrenheit</option>
+                            <option value="K">K — Kelvin</option>
+                        </select>
+                    </div>
+
+                    <button class="swap-btn" id="swapBtn" title="Swap units" aria-label="Swap conversion units">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M7 16V4m0 0L3 8m4-4l4 4M17 8v12m0 0l4-4m-4 4l-4-4"/>
+                        </svg>
+                    </button>
+
+                    <div class="unit-group">
+                        <label for="toUnit" class="input-label">To</label>
+                        <select id="toUnit">
+                            <option value="F">°F — Fahrenheit</option>
+                            <option value="C">°C — Celsius</option>
+                            <option value="K">K — Kelvin</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="result-container" id="resultContainer">
+                    <div class="result-label">Result</div>
+                    <div class="result-value" id="result">—</div>
+                    <div class="result-formula" id="resultFormula"></div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Thermometer Card -->
+        <section class="card thermometer-card" id="thermometerCard">
+
+            <div class="card-header">
+                <div class="card-icon">🌡️</div>
+                <h2>Thermal Visualization</h2>
+            </div>
+
+            <div class="thermometer-body">
+
+                <div class="thermometer-wrapper">
+
+                    <div class="thermo-labels">
+                        <span>100°C</span>
+                        <span>50°C</span>
+                        <span>0°C</span>
+                        <span>-50°C</span>
+                        <span>-100°C</span>
+                    </div>
+
+                    <div class="thermometer">
+                        <div class="thermo-ticks">
+                            <div class="tick"></div>
+                            <div class="tick"></div>
+                            <div class="tick"></div>
+                            <div class="tick"></div>
+                            <div class="tick"></div>
+                            <div class="tick"></div>
+                            <div class="tick"></div>
+                            <div class="tick"></div>
+                            <div class="tick"></div>
+                            <div class="tick"></div>
+                        </div>
+                        <div class="thermo-fill" id="thermoFill"></div>
+                        <div class="thermo-glow" id="thermoGlow"></div>
+                        <div class="thermo-bulb" id="thermoBulb">
+                            <span class="bulb-temp" id="bulbTemp">—</span>
+                        </div>
+                    </div>
+
+                    <div class="thermo-current" id="thermoCurrentLabel">
+                        <div class="current-arrow">◀</div>
+                        <div class="current-value" id="thermoCurrentValue">—</div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Row 2: Intelligence + Temperature Universe -->
+
+        <!-- Intelligence Card -->
+        <section class="card intelligence-card" id="intelligenceCard">
+
+            <div class="card-header">
+                <div class="card-icon">🧠</div>
+                <h2>Temperature Intelligence</h2>
+            </div>
+
+            <div class="intelligence-body">
+
+                <div class="status-badge" id="statusBadge">
+                    <span class="status-dot"></span>
+                    <span id="status">Waiting for input...</span>
+                </div>
+
+                <div class="insight-grid">
+
+                    <div class="insight-item">
+                        <div class="insight-label">Risk Level</div>
+                        <div class="insight-value" id="riskLevel">—</div>
+                    </div>
+
+                    <div class="insight-item">
+                        <div class="insight-label">Environment</div>
+                        <div class="insight-value" id="environment">—</div>
+                    </div>
+
+                    <div class="insight-item">
+                        <div class="insight-label">Recommendation</div>
+                        <div class="insight-value" id="recommendation">—</div>
+                    </div>
+
+                    <div class="insight-item">
+                        <div class="insight-label">Comparable To</div>
+                        <div class="insight-value" id="comparable">—</div>
+                    </div>
+
+                </div>
+
+                <div class="fact-panel" id="factPanel">
+                    <div class="fact-icon">💡</div>
+                    <p id="fact">Enter a temperature to discover insights.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Temperature Universe Card -->
+        <section class="card scale-card" id="scaleCard">
+
+            <div class="card-header">
+                <div class="card-icon">🌌</div>
+                <h2>Temperature Universe</h2>
+            </div>
+
+            <div class="scale-body">
+
+                <div class="thermal-scale">
+
+                    <div class="scale-landmark" style="--pos: 96%">
+                        <span class="landmark-icon">☀️</span>
+                        <span class="landmark-label">Sun Surface</span>
+                        <span class="landmark-temp">5,500°C</span>
+                    </div>
+
+                    <div class="scale-landmark" style="--pos: 78%">
+                        <span class="landmark-icon">🌋</span>
+                        <span class="landmark-label">Lava</span>
+                        <span class="landmark-temp">1,200°C</span>
+                    </div>
+
+                    <div class="scale-landmark" style="--pos: 52%">
+                        <span class="landmark-icon">🔥</span>
+                        <span class="landmark-label">Fire</span>
+                        <span class="landmark-temp">600°C</span>
+                    </div>
+
+                    <div class="scale-landmark" style="--pos: 38%">
+                        <span class="landmark-icon">💧</span>
+                        <span class="landmark-label">Boiling Water</span>
+                        <span class="landmark-temp">100°C</span>
+                    </div>
+
+                    <div class="scale-landmark" style="--pos: 33%">
+                        <span class="landmark-icon">🙂</span>
+                        <span class="landmark-label">Human Body</span>
+                        <span class="landmark-temp">37°C</span>
+                    </div>
+
+                    <div class="scale-landmark" style="--pos: 27%">
+                        <span class="landmark-icon">🧊</span>
+                        <span class="landmark-label">Freezing Water</span>
+                        <span class="landmark-temp">0°C</span>
+                    </div>
+
+                    <div class="scale-landmark" style="--pos: 5%">
+                        <span class="landmark-icon">❄️</span>
+                        <span class="landmark-label">Absolute Zero</span>
+                        <span class="landmark-temp">−273°C</span>
+                    </div>
+
+                    <div class="scale-track">
+                        <div class="scale-fill" id="scaleFill"></div>
+                    </div>
+
+                    <div class="scale-marker" id="scaleMarker">
+                        <div class="marker-dot"></div>
+                        <div class="marker-label" id="markerLabel">—</div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Row 3: Analytics Chart (full-width) -->
+
+        <section class="card chart-card" id="chartCard">
+
+            <div class="card-header">
+                <div class="card-icon">📊</div>
+                <h2>Conversion Analytics</h2>
+                <div class="chart-controls">
+                    <button class="chart-btn active" data-range="10" id="chartBtn10">Last 10</button>
+                    <button class="chart-btn" data-range="25" id="chartBtn25">Last 25</button>
+                    <button class="chart-btn" data-range="all" id="chartBtnAll">All</button>
+                </div>
+            </div>
+
+            <div class="chart-body">
+                <canvas id="analyticsChart"></canvas>
+            </div>
+
+            <div class="chart-summary" id="chartSummary">
+                <div class="summary-item">
+                    <span class="summary-label">Average</span>
+                    <span class="summary-value" id="chartAvg">—</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Highest</span>
+                    <span class="summary-value" id="chartMax">—</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Lowest</span>
+                    <span class="summary-value" id="chartMin">—</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Total</span>
+                    <span class="summary-value" id="chartTotal">0</span>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Row 4: History + Voice -->
+
+        <!-- History Card -->
+        <section class="card history-card" id="historyCard">
+
+            <div class="card-header">
+                <div class="card-icon">📋</div>
+                <h2>Conversion History</h2>
+                <div class="history-actions">
+                    <button class="action-btn" id="exportCsvBtn" title="Export as CSV">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+                        </svg>
+                        Export
+                    </button>
+                    <button class="action-btn danger" id="clearHistoryBtn" title="Clear all history">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="3,6 5,6 21,6"/><path d="M19,6v14a2,2,0,0,1-2,2H7a2,2,0,0,1-2-2V6m3,0V4a2,2,0,0,1,2-2h4a2,2,0,0,1,2,2v2"/>
+                        </svg>
+                        Clear
+                    </button>
+                </div>
+            </div>
+
+            <div class="history-body">
+                <div class="history-list" id="historyList">
+                    <div class="history-empty" id="historyEmpty">
+                        <span class="empty-icon">📭</span>
+                        <p>No conversions yet. Start typing to begin!</p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Voice Commands Card -->
+        <section class="card voice-card" id="voiceCard">
+
+            <div class="card-header">
+                <div class="card-icon">🎤</div>
+                <h2>Voice Commands</h2>
+            </div>
+
+            <div class="voice-body">
+
+                <button class="voice-btn" id="voiceBtn" aria-label="Start voice recognition">
+                    <div class="voice-rings">
+                        <div class="ring ring-1"></div>
+                        <div class="ring ring-2"></div>
+                        <div class="ring ring-3"></div>
+                    </div>
+                    <svg class="mic-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/>
+                        <path d="M19 10v2a7 7 0 01-14 0v-2"/>
+                        <line x1="12" y1="19" x2="12" y2="23"/>
+                        <line x1="8" y1="23" x2="16" y2="23"/>
+                    </svg>
+                </button>
+
+                <p class="voice-status" id="voiceStatus">
+                    Tap to speak
+                </p>
+
+                <div class="voice-transcript" id="voiceTranscript">
+                    <p class="transcript-text" id="transcriptText">
+                        Try: "Convert 37 Celsius to Fahrenheit"
+                    </p>
+                </div>
+
+                <div class="voice-examples">
+                    <h3>Example Commands</h3>
+                    <div class="example-chips">
+                        <span class="chip">"100 Celsius to Fahrenheit"</span>
+                        <span class="chip">"32 Fahrenheit to Celsius"</span>
+                        <span class="chip">"300 Kelvin to Celsius"</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p class="footer-brand">
+                <span class="title-thermo">Thermo</span><span class="title-vision">Vision</span>
+                <span class="footer-separator">|</span>
+                Temperature Intelligence Platform
+            </p>
+            <p class="footer-credit">
+                Built by Sampath &bull; SkillCraft Technology Internship &bull; 2026
+            </p>
+        </div>
+    </footer>
+
+    <!-- Scripts (ES Modules) -->
+    <script type="module" src="js/app.js"></script>
+
+</body>
+
+</html>
